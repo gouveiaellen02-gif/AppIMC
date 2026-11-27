@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">AppIMC</string>
+    <string name="titulo_principal">Calculadora de IMC</string>
+    <string name="subtitulo_principal">Informe seu peso e altura para calcular seu Índice de Massa Corporal.</string>
+    <string name="hint_peso">Peso (kg) - ex: 70,5</string>
+    <string name="hint_altura">Altura (m) - ex: 1,75</string>
+    <string name="btn_calcular">Calcular</string>
+    <string name="erro_peso_vazio">Informe o peso</string>
+    <string name="erro_peso_invalido">Informe um peso válido maior que zero</string>
+    <string name="erro_altura_vazia">Informe a altura</string>
+    <string name="erro_altura_invalida">Informe uma altura válida maior que zero (em metros)</string>
+
+    <string name="titulo_resultado">Resultado do IMC</string>
+    <string name="label_seu_imc">Seu IMC</string>
+    <string name="titulo_tabela_referencia">Tabela de referência</string>
+    <string name="btn_voltar">Calcular novamente</string>
 </resources>

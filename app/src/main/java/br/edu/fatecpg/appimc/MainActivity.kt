@@ -2,8 +2,8 @@ package br.edu.fatecpg.appimc
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import br.edu.fatecpg.appimc.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -15,22 +15,52 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.etPeso.doAfterTextChanged { binding.tilPeso.error = null }
+        binding.etAltura.doAfterTextChanged { binding.tilAltura.error = null }
+
         binding.btnCalcular.setOnClickListener {
-            val pesoTexto = binding.etPeso.text.toString()
-            val alturaTexto = binding.etAltura.text.toString()
+            val pesoTexto = binding.etPeso.text?.toString().orEmpty()
+            val alturaTexto = binding.etAltura.text?.toString().orEmpty()
 
-            if (pesoTexto.isNotEmpty() && alturaTexto.isNotEmpty()) {
-                val peso = pesoTexto.toFloat()
-                val altura = alturaTexto.toFloat()
+            val peso = validarCampo(
+                texto = pesoTexto,
+                vazioMsg = getString(R.string.erro_peso_vazio),
+                invalidoMsg = getString(R.string.erro_peso_invalido),
+                setError = { binding.tilPeso.error = it }
+            )
+            val altura = validarCampo(
+                texto = alturaTexto,
+                vazioMsg = getString(R.string.erro_altura_vazia),
+                invalidoMsg = getString(R.string.erro_altura_invalida),
+                setError = { binding.tilAltura.error = it }
+            )
 
-                val intent = Intent(this@MainActivity, ResultadoActivity::class.java)
-                intent.putExtra("EXTRA_PESO", peso)
-                intent.putExtra("EXTRA_ALTURA", altura)
-
+            if (peso != null && altura != null) {
+                val intent = Intent(this, ResultadoActivity::class.java).apply {
+                    putExtra(ResultadoActivity.EXTRA_PESO, peso)
+                    putExtra(ResultadoActivity.EXTRA_ALTURA, altura)
+                }
                 startActivity(intent)
-            } else {
-                Toast.makeText(this, "Preencha todos os campos!", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun validarCampo(
+        texto: String,
+        vazioMsg: String,
+        invalidoMsg: String,
+        setError: (String?) -> Unit
+    ): Float? {
+        if (texto.isBlank()) {
+            setError(vazioMsg)
+            return null
+        }
+        val valor = ImcCalculator.parseNumero(texto)
+        if (valor == null || valor <= 0f) {
+            setError(invalidoMsg)
+            return null
+        }
+        setError(null)
+        return valor
     }
 }
